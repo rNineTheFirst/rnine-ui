@@ -1,0 +1,62 @@
+@use "@rnine/core/scss" as r9;
+
+.form {
+  display: grid;
+  gap: r9.$space-6;
+  min-width: 0;
+}
+
+// Focused from code when an error appears: the alert is the visible cue
+.summary:focus { outline: 0; }
+
+.section {
+  display: grid;
+  gap: r9.$space-4;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+// Floated, a legend becomes a grid item like the rest (gap and all)
+.title {
+  float: left;
+  width: 100%;
+  padding: 0;
+  @include r9.type(h4);
+  color: r9.$fg;
+}
+
+.description {
+  margin: calc(-1 * #{r9.$space-2}) 0 0;
+  @include r9.type(body-sm);
+  color: r9.$fg-muted;
+}
+
+.row {
+  display: grid;
+  gap: r9.$space-4;
+  align-items: start;
+  min-width: 0;
+
+  @include r9.up(sm) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.three {
+  @include r9.up(md) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: r9.$space-3;
+}
+
+.start { justify-content: flex-start; }
+.end { justify-content: flex-end; }
+.between {
+  justify-content: flex-end;
+
+  > :first-child { margin-right: auto; }
+}

@@ -24,6 +24,22 @@ export const Required: Story = { args: { required: true } };
 export const WithError: Story = { args: { error: 'Enter an email address, like you@example.com.', defaultValue: 'sam@' } };
 export const Disabled: Story = { args: { disabled: true, defaultValue: 'hello@example.com' } };
 
+export const Password: Story = {
+  args: {
+    label: 'Password',
+    type: 'password',
+    placeholder: undefined,
+    autoComplete: 'current-password',
+    hint: 'The eye shows what you typed; it hides again when the form is sent.',
+  },
+};
+export const PasswordWithError: Story = {
+  args: { label: 'Password', type: 'password', placeholder: undefined, defaultValue: 'hunter2', error: 'That password is wrong.' },
+};
+export const PasswordDisabled: Story = {
+  args: { label: 'Password', type: 'password', placeholder: undefined, defaultValue: 'hunter2', disabled: true, hint: undefined },
+};
+
 export const Area: Story = {
   render: () => <TextArea label="Comment" placeholder="Say something useful" hint="Markdown works." />,
 };

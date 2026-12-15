@@ -16,6 +16,8 @@ export type { TextTone, TextVariant } from './components/Text/Text';
 
 export { Select, TextArea, TextField } from './components/Field/Field';
 export type { SelectProps, TextAreaProps, TextFieldProps } from './components/Field/Field';
+export { Form, FormActions, FormRow, FormSection, FormSubmit } from './components/Form/Form';
+export type { FormActionsProps, FormProps, FormRowProps, FormSectionProps, FormSubmitProps } from './components/Form/Form';
 export { Combobox } from './components/Combobox/Combobox';
 export type { ComboboxOption, ComboboxProps } from './components/Combobox/Combobox';
 export { NumberField } from './components/NumberField/NumberField';

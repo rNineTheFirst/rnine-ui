@@ -142,6 +142,11 @@
   &:disabled { cursor: not-allowed; }
 }
 
+// A password with the field's own show/hide button: Edge's built-in one would
+// make two
+.password::-ms-reveal,
+.password::-ms-clear { display: none; }
+
 .affix {
   flex: none;
   color: r9.$fg-muted;
