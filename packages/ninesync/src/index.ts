@@ -12,6 +12,7 @@ export { MOOD_BOOT_SCRIPT, NINESYNC_THEME, ThemeProvider, moodBootScript } from 
 // Core pieces with NineSync's marks: tabs and the side nav glide, page titles draw theirs
 export { Tabs } from './components/Tabs/Tabs';
 export { SideNav } from './components/SideNav/SideNav';
+export { MenuRail } from './components/MenuRail/MenuRail';
 export { PageHeader } from './components/PageHeader/PageHeader';
 
 // NineSync only: the client's colors, the live dot

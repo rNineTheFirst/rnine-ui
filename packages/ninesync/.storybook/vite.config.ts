@@ -11,6 +11,7 @@ const slash = (p: string) => p.replace(/\\/g, '/').toLowerCase();
 const RESTYLED: [string, string][] = [
   ['components/Tabs/Tabs', 'components/Tabs/Tabs.tsx'],
   ['components/AppShell/SideNav', 'components/SideNav/SideNav.tsx'],
+  ['components/MenuRail/MenuRail', 'components/MenuRail/MenuRail.tsx'],
   ['components/PageHeader/PageHeader', 'components/PageHeader/PageHeader.tsx'],
   ['motion/Backdrop', 'motion/Backdrop.tsx'],
   ['motion/TextReveal', 'motion/TextReveal.tsx'],

@@ -99,6 +99,8 @@ export type { LinkProps, RenderLink } from './utils/link';
 
 // Layout and brand: page structure, the wordmark and the mood switch
 export { Container, Eyebrow, Section, Stack } from './components/Layout/Layout';
+export { Divider } from './components/Divider/Divider';
+export type { DividerProps } from './components/Divider/Divider';
 export { MoodToggle, MotionToggle, Wordmark } from './components/Brand/Brand';
 
 // The app's mark (with the library's animation) is also in /motion; exported here because every app needs it

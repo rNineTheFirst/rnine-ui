@@ -7,6 +7,7 @@ import { ClientTheme } from '../client/ClientTheme';
 import { syncColors } from '../client/syncColors';
 import { Tabs } from './Tabs/Tabs';
 import { SideNav } from './SideNav/SideNav';
+import { MenuRail } from './MenuRail/MenuRail';
 import { PageHeader } from './PageHeader/PageHeader';
 import { LiveDot } from './LiveDot/LiveDot';
 import { TextReveal } from '../motion/TextReveal';
@@ -75,6 +76,33 @@ describe('Tabs and SideNav (the mark glides)', () => {
       </AppShell>,
     );
     expect(screen.getByRole('link', { name: 'Materials' })).toHaveAttribute('aria-current', 'page');
+  });
+});
+
+describe('MenuRail (the mark glides)', () => {
+  const items = [
+    { key: 'materials', label: 'Materials' },
+    { key: 'orders', label: 'Purchase orders' },
+  ];
+
+  it('keeps core’s rail, with one gliding mark for the current entry', async () => {
+    const onSelect = vi.fn();
+    const { container } = render(
+      <ThemeProvider effects={false}>
+        <MenuRail items={items} activeKey="materials" onSelect={onSelect} label="Stock" />
+      </ThemeProvider>,
+    );
+    const nav = screen.getByRole('navigation', { name: 'Stock' });
+    expect(nav).toContainElement(screen.getByRole('button', { name: /Materials/ }));
+    expect(screen.getByRole('button', { name: /Materials/ })).toHaveAttribute('aria-current', 'page');
+    expect(container.querySelectorAll('[aria-hidden="true"].mark')).toHaveLength(1);
+    await userEvent.click(screen.getByRole('button', { name: /Purchase orders/ }));
+    expect(onSelect).toHaveBeenCalledWith('orders');
+  });
+
+  it('draws no mark while nothing is open', () => {
+    const { container } = render(<MenuRail items={items} activeKey={null} onSelect={() => {}} />);
+    expect(container.querySelectorAll('[aria-hidden="true"].mark')).toHaveLength(0);
   });
 });
 

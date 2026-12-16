@@ -1,0 +1,62 @@
+@use "@rnine/core/scss" as r9;
+
+// A real 1px line (its color is currentColor), not an inset hairline: it's
+// its own element. The stack's gap spaces it; no margins.
+.divider {
+  flex: none;
+  align-self: stretch;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: r9.$line;
+  background: currentColor;
+}
+
+.strong { color: r9.$line-strong; }
+
+// Across a column; in a grid, across every column
+.horizontal {
+  display: block;
+  width: auto;
+  min-width: r9.$space-4;
+  height: r9.$border-hair;
+  grid-column: 1 / -1;
+}
+
+// Down a row, as tall as the row; inline in running text
+.vertical {
+  display: inline-block;
+  width: r9.$border-hair;
+  height: auto;
+  min-height: 1em;
+  vertical-align: middle;
+}
+
+// line · label · line
+.labelled {
+  display: flex;
+  align-items: center;
+  gap: r9.$space-3;
+  height: auto;
+  background: none;
+}
+
+.line {
+  flex: 1;
+  min-width: r9.$space-4;
+  height: r9.$border-hair;
+  background: currentColor;
+}
+
+// The divider's accent mark sits before its label
+.label {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: r9.$space-2;
+  max-width: 80%;
+  @include r9.type(label);
+  color: r9.$fg-muted;
+
+  &::before { @include r9.ornament(5px); }
+}
