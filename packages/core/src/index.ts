@@ -43,6 +43,8 @@ export { brandOf, contactKind, groupContacts } from './utils/contact';
 export type { Brand, ContactKind } from './utils/contact';
 export { Alert } from './components/Alert/Alert';
 export type { AlertTone } from './components/Alert/Alert';
+export { Banner } from './components/Banner/Banner';
+export type { BannerAction, BannerProps, BannerTone } from './components/Banner/Banner';
 export { Tabs } from './components/Tabs/Tabs';
 export type { TabItem } from './components/Tabs/Tabs';
 export { Progress } from './components/Progress/Progress';

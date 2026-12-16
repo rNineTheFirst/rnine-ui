@@ -1,0 +1,157 @@
+@use "@rnine/core/scss" as r9;
+
+// Full width of the parent, no outer corners: it meets the parent's edges.
+// Its edge is a real border (a child background would cover an inset hairline).
+//
+// The library picks how the tone shows with shape.banner-bar:
+//   0: the tone tints the strip and its bottom edge (Plain, Ninefold, NineSync)
+//   1: a plain surface with a tone bar at the start (NineOS)
+.banner {
+  // The icon and the bar
+  --tone: #{r9.$signal-text};
+  // What tints the strip, how much, and its bottom edge
+  --wash: var(--tone);
+  --wash-amount: 10%;
+  --rule: color-mix(in srgb, var(--tone) 50%, transparent);
+  --bar: #{r9.$shape-banner-bar};
+
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: r9.$fg;
+  @include r9.type(body-sm);
+  // On the surface, like the text roles' contrast is checked: the wash fades
+  // out when the library draws the bar
+  background: color-mix(in srgb, var(--wash) calc((1 - var(--bar)) * var(--wash-amount)), #{r9.$surface});
+  border-bottom: r9.$border-hair solid color-mix(in srgb, var(--rule), #{r9.$line} calc(var(--bar) * 100%));
+  box-shadow: inset calc(var(--bar) * 3px) 0 0 var(--tone);
+}
+
+// Info is a neutral strip: a wash of the signal color would make a page-wide
+// band of it (and it's close to danger or success in some libraries)
+.info {
+  --wash: #{r9.$fg};
+  --wash-amount: 5%;
+  --rule: #{r9.$line-strong};
+}
+
+.success { --tone: #{r9.$success}; }
+.warning { --tone: #{r9.$warning}; }
+.danger { --tone: #{r9.$danger}; }
+
+// An announcement: the accent fill, in every library
+.accent {
+  --tone: #{r9.$on-accent};
+  color: r9.$on-accent;
+  background: r9.$accent;
+  border-bottom-color: transparent;
+  box-shadow: none;
+}
+
+// ---- Layout -----------------------------------------------------------------
+
+.inner {
+  display: flex;
+  align-items: flex-start;
+  gap: r9.$space-3;
+  min-height: 44px;
+  padding: r9.$space-3 r9.$space-4;
+}
+
+// Content on the page column; the background still spans the parent
+.contained .inner {
+  @include r9.container;
+  @include r9.gutter;
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--tone);
+}
+
+// One line on wide screens; on phones the message wraps under the title
+.body {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: r9.$space-3;
+  row-gap: r9.$space-1;
+  padding-top: 1px;
+}
+
+// The banner's accent mark follows its title
+.title {
+  display: inline-flex;
+  align-items: center;
+  gap: r9.$space-2;
+  font-weight: r9.$font-weight-semibold;
+
+  &::after { @include r9.ornament(5px); }
+}
+
+.message { color: r9.$fg-muted; }
+
+.action {
+  display: inline-flex;
+  align-items: baseline;
+  gap: r9.$space-1;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: r9.$font-weight-semibold;
+  color: r9.$accent-text;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+
+  &:focus-visible { @include r9.focus-ring(2px); }
+}
+
+.arrow {
+  display: inline-block;
+  @include r9.motion-safe { transition: transform r9.$duration-fast r9.$easing-out; }
+}
+
+.action:hover .arrow { transform: translateX(3px); }
+
+.dismiss {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: -6px -6px -6px 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: r9.$fg-muted;
+  cursor: pointer;
+
+  svg { width: 18px; height: 18px; }
+  &:hover { color: r9.$fg; }
+  &:focus-visible { @include r9.focus-ring(0); }
+}
+
+// On the accent fill everything is on-accent (an accent ring would vanish)
+.accent {
+  .title::after { background: r9.$on-accent; }
+  .message,
+  .action,
+  .dismiss { color: r9.$on-accent; }
+
+  .action:focus-visible,
+  .dismiss:focus-visible { outline-color: r9.$on-accent; }
+}

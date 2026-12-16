@@ -29,6 +29,10 @@
     "card-cut": {
       "$value": 0,
       "$description": "Cards only (card-corner): the top-right cut, a multiple of the card's corner size. Plain: none"
+    },
+    "banner-bar": {
+      "$value": 0,
+      "$description": "How Banner shows its tone: 0 tints the strip with it, 1 draws a plain surface with a tone bar at the start. Plain: tinted"
     }
   },
   "radius": {

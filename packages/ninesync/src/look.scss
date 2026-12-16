@@ -169,6 +169,7 @@ html {
   // current page, so the dots go.
   [class*="r9-PageHeader-module_title_"]::after,
   [class*="r9-Alert-module_title_"]::after,
+  [class*="r9-Banner-module_title_"]::after,
   [class*="r9-Drawer-module_title_"]::after,
   [class*="r9-Modal-module_title_"]::after,
   [class*="r9-EmptyState-module_icon_"]::after,

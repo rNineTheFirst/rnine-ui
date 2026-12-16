@@ -29,6 +29,10 @@
     "card-cut": {
       "$value": 0,
       "$description": "NineSync: cards don't cut either"
+    },
+    "banner-bar": {
+      "$value": 0,
+      "$description": "How Banner shows its tone: 0 tints the strip with it, 1 draws a plain surface with a tone bar at the start. NineSync: tinted"
     }
   },
   "radius": {

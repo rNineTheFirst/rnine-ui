@@ -79,7 +79,7 @@ test('both moods define the same roles', () => {
 test('defines every token core components read, and cuts no corners', () => {
   assert.deepEqual(contractProblems(core, tokens), []);
   const shape = Object.fromEntries(tokens.groups.shape.map((t) => [t.name, t.value]));
-  assert.deepEqual(shape, { 'shape-cut': 0, 'shape-round': 1, 'shape-card-cut': 0 });
+  assert.deepEqual(shape, { 'shape-cut': 0, 'shape-round': 1, 'shape-card-cut': 0, 'shape-banner-bar': 0 });
 });
 
 test('exports every @rnine/core, @rnine/core/motion and @rnine/core/pages name', async () => {

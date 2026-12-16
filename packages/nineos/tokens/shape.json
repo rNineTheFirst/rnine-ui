@@ -11,7 +11,8 @@
     "$description": "How corner() draws a corner: the cut (a 45° chamfer) and the rounding, each a multiple of the corner size. Cards cut by card-cut instead.",
     "cut": { "$value": 1, "$description": "NineOS: corners are cut" },
     "round": { "$value": 0, "$description": "NineOS: no rounding" },
-    "card-cut": { "$value": 1, "$description": "NineOS: cards cut like everything else" }
+    "card-cut": { "$value": 1, "$description": "NineOS: cards cut like everything else" },
+    "banner-bar": { "$value": 1, "$description": "How Banner shows its tone: 0 tints the strip with it, 1 draws a plain surface with a tone bar at the start. NineOS: the bar" }
   },
   "radius": {
     "$type": "dimension",
