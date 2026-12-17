@@ -9,11 +9,12 @@ export * from '@rnine/core';
 // Role exports: NineSync's own versions of them
 export { MOOD_BOOT_SCRIPT, NINESYNC_THEME, ThemeProvider, moodBootScript } from './provider/ThemeProvider';
 
-// Core pieces with NineSync's marks: tabs and the side nav glide, page titles draw theirs
+// Core pieces with NineSync's marks: tabs and the side nav glide, page and dialog titles draw theirs
 export { Tabs } from './components/Tabs/Tabs';
 export { SideNav } from './components/SideNav/SideNav';
 export { MenuRail } from './components/MenuRail/MenuRail';
 export { PageHeader } from './components/PageHeader/PageHeader';
+export { Modal } from './components/Modal/Modal';
 
 // NineSync only: the client's colors, the live dot
 export { ClientTheme } from './client/ClientTheme';

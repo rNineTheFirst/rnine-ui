@@ -13,6 +13,7 @@ const RESTYLED: [string, string][] = [
   ['components/AppShell/SideNav', 'components/SideNav/SideNav.tsx'],
   ['components/MenuRail/MenuRail', 'components/MenuRail/MenuRail.tsx'],
   ['components/PageHeader/PageHeader', 'components/PageHeader/PageHeader.tsx'],
+  ['components/Modal/Modal', 'components/Modal/Modal.tsx'],
   ['motion/Backdrop', 'motion/Backdrop.tsx'],
   ['motion/TextReveal', 'motion/TextReveal.tsx'],
 ];

@@ -9,6 +9,7 @@ import { Tabs } from './Tabs/Tabs';
 import { SideNav } from './SideNav/SideNav';
 import { MenuRail } from './MenuRail/MenuRail';
 import { PageHeader } from './PageHeader/PageHeader';
+import { Modal } from './Modal/Modal';
 import { LiveDot } from './LiveDot/LiveDot';
 import { TextReveal } from '../motion/TextReveal';
 import { splitMark } from '../motion/splitMark';
@@ -111,6 +112,22 @@ describe('PageHeader', () => {
     const { container } = render(<PageHeader title="Raw materials" />);
     expect(screen.getByRole('heading', { level: 1, name: 'Raw materials' })).toBeInTheDocument();
     expect(container.querySelector('h1 .mark')).toHaveTextContent('materials');
+  });
+});
+
+describe('Modal', () => {
+  it('draws the mark under a text title, which stays the dialog’s name', () => {
+    render(<Modal isOpen onClose={() => {}} title="Submit for approval: PO-1042">Body</Modal>);
+    const dialog = screen.getByRole('dialog', { name: 'Submit for approval: PO-1042' });
+    expect(dialog.querySelector('h2 .mark')).toHaveTextContent('PO-1042');
+  });
+
+  it('passes other titles through, and still closes', async () => {
+    const onClose = vi.fn();
+    render(<Modal isOpen onClose={onClose} title={<em>Edit supplier</em>}>Body</Modal>);
+    expect(screen.getByRole('dialog', { name: 'Edit supplier' }).querySelector('.mark')).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: 'Close' }));
+    expect(onClose).toHaveBeenCalledOnce();
   });
 });
 

@@ -1,7 +1,7 @@
 // NineSync's look on core's components, where only the look changes (no new
 // behavior): the Sync glow, the press dip, fields' settling ring, the pale
-// sheen and toast timer, the drawer's short slide. Global CSS, bundled into
-// dist/components.css after core's.
+// sheen and toast timer, the drawer's short slide, the dialog's rise. Global
+// CSS, bundled into dist/components.css after core's.
 //
 // Core's class names are stable by pattern ("r9-<Component>-module_<class>_<hash>",
 // core's vite.config.ts) and both libraries ship in lockstep. test/conformance.test.mjs
@@ -132,6 +132,31 @@ html {
   // Drawers slide in 24px, fading, instead of from off the screen
   [class*="r9-Drawer-module_end_"] [class*="r9-Drawer-module_panel_"] {
     @include r9.motion-safe { animation: r9-drawer-in r9.$duration-base r9.$easing-out; }
+  }
+
+  // Dialogs rise 6px as they open, like content arriving, on a soft shadow
+  // that lifts them off the dimmed page (the title's mark is Modal's, in
+  // components/Modal)
+  [class*="r9-Modal-module_dialog_"][open] {
+    @include r9.motion-safe { animation: r9-rise r9.$duration-base r9.$easing-out; }
+  }
+
+  [class*="r9-Modal-module_panel_"] {
+    clip-path: none;
+    box-shadow: inset 0 0 0 r9.$border-hair r9.$line-strong, 0 12px 40px rgb(0 0 0 / 0.18);
+  }
+
+  // The close button: a quiet rounded icon button, with a rounded ring
+  [class*="r9-Modal-module_close_"] {
+    border-radius: r9.corner-size(sm);
+    transition: background r9.$duration-fast, color r9.$duration-fast;
+
+    &:hover {
+      color: r9.$fg;
+      background: color-mix(in srgb, #{r9.$fg} 5%, transparent);
+    }
+
+    &:focus-visible { @include r9.focus-ring(2px); }
   }
 
   // ---- Cards: calm (no tilt, no spotlight), even padding; links glow -------------------
